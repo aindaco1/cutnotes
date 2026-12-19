@@ -304,6 +304,30 @@ final class CutNotesStore {
         )
     }
 
+    #if SIRI_PREVIEW && os(macOS) && arch(arm64) && compiler(>=6.4) && canImport(AppIntents, _version: 301.2.12.2)
+    var review: NoteReview?
+    private var reviewing = false
+
+    func showReview(minutes: Range<Int>?) async throws {
+        guard !isRunning, !reviewing, review == nil, let current = result,
+              current.paths.transcript.hasPrefix("/"), !Task.isCancelled
+        else { throw NoteReview.Failure.unavailable }
+        reviewing = true
+        defer { reviewing = false }
+        do {
+            let url = URL(fileURLWithPath: current.paths.transcript)
+            let command = try builder().review(url, minutes: minutes)
+            let execution = try await SubprocessCLIClient().run(command)
+            guard execution.exitCode == 0, !Task.isCancelled, !isRunning, result == current else {
+                throw NoteReview.Failure.unavailable
+            }
+            review = try NoteReview(execution.standardOutput, minutes: minutes)
+        } catch {
+            throw NoteReview.Failure.unavailable
+        }
+    }
+    #endif
+
     private func builder() throws -> CLICommandBuilder {
         try CLICommandBuilder(executable: cliExecutable())
     }

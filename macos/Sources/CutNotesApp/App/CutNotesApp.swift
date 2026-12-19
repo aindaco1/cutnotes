@@ -12,6 +12,9 @@ struct CutNotesApp: App {
                 .frame(minWidth: 720, minHeight: 620)
                 .preferredColorScheme(.dark)
                 .onAppear {
+                    #if SIRI_PREVIEW && os(macOS) && arch(arm64) && compiler(>=6.4) && canImport(AppIntents, _version: 301.2.12.2)
+                    if #available(macOS 27.3, *) { CutNotesStatusIntent.owner = store }
+                    #endif
                     NSApp.setActivationPolicy(.regular)
                     NSApp.activate(ignoringOtherApps: true)
                 }

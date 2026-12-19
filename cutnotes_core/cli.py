@@ -211,6 +211,27 @@ def run_import_command(args: argparse.Namespace) -> int:
     return 0
 
 
+def run_review_command(args: argparse.Namespace) -> int:
+    minutes = tuple(args.minutes) if args.minutes else None
+    if minutes and not 0 <= minutes[0] < minutes[1] <= 1000:
+        raise CutNotesError("Choose increasing cut minutes from 0 through 1000.", EXIT_INPUT,
+                            code="invalid_review_range")
+    path = Path(args.transcript)
+    try:
+        if path.is_symlink() or not path.is_file() or path.stat().st_size > 4_194_304:
+            raise ValueError()
+        transcript = path.read_text(encoding="utf-8")
+    except (OSError, ValueError) as error:
+        raise CutNotesError("Choose a local UTF-8 transcript up to 4 MiB.", EXIT_INPUT,
+                            code="review_input") from error
+    lines = review_observations(transcript, minutes)
+    result = json.dumps({"schema_version": "cutnotes.review.v1", "lines": lines}, ensure_ascii=False)
+    if len(result.encode("utf-8")) >= 4_194_304 or len(lines) > 10000:
+        raise CutNotesError("Choose a smaller review window.", EXIT_INPUT, code="review_too_large")
+    print(result if args.json else "\n".join(lines))
+    return 0
+
+
 def run_format_command(args: argparse.Namespace) -> int:
     print_result(run_format(args), args.json, args.quiet)
     return 0
@@ -411,6 +432,14 @@ def build_parser() -> argparse.ArgumentParser:
     import_audio.add_argument("--title", required=True, help="Title for the project and document.")
     add_pipeline_options(import_audio)
     import_audio.set_defaults(handler=run_import_command)
+
+    review = subparsers.add_parser("review", help="Review source observations by cut time.")
+    review.add_argument("transcript", help="Path to the completed UTF-8 transcript.")
+    window = review.add_mutually_exclusive_group(required=True)
+    window.add_argument("--minutes", nargs=2, type=int, metavar=("START", "END"))
+    window.add_argument("--untimed", action="store_true")
+    add_machine_options(review)
+    review.set_defaults(handler=run_review_command)
 
     format_transcript = subparsers.add_parser("format", help="Format an existing UTF-8 transcript.")
     format_transcript.add_argument("transcript", help="Path to a UTF-8 transcript.")

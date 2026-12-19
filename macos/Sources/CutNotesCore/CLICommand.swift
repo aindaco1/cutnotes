@@ -165,6 +165,15 @@ public struct CLICommandBuilder: Sendable {
         return try CLICommand(executable: executable, arguments: arguments, label: "format")
     }
 
+    #if SIRI_PREVIEW && os(macOS) && arch(arm64) && compiler(>=6.4) && canImport(AppIntents, _version: 301.2.12.2)
+    public func review(_ transcript: URL, minutes: Range<Int>?) throws -> CLICommand {
+        let selection = minutes.map { ["--minutes", String($0.lowerBound), String($0.upperBound)] } ?? ["--untimed"]
+        return try CLICommand(executable: executable,
+                              arguments: ["review", try absolute(transcript)] + selection + machineArguments,
+                              label: "review")
+    }
+    #endif
+
     private var machineArguments: [String] {
         ["--json", "--progress-fd", String(progressDescriptor)]
     }

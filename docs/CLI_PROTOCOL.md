@@ -12,6 +12,17 @@ The core result, error, progress and transcription contracts below remain valid.
 
 # CLI Machine Protocol
 
+The read-only query `review TRANSCRIPT --minutes START END` (or
+`--untimed`) returns `{"schema_version":"cutnotes.review.v1","lines":[]}`
+with `--json --progress-fd 3`. It accepts local UTF-8 files up to 4 MiB.
+Whole cut minutes start at zero. The end is exclusive, up to 1000. Ranges
+overlapping the requested window and observations inheriting a timecode
+are included. Untimed includes general observations. The response keeps
+source order, with at most 10,000 observations and 4 MiB including the final
+newline. Invalid ranges, unreadable input and oversized results use
+`cutnotes.error.v1`. The query emits no progress, calls no provider and
+writes no files.
+
 The app launches the bundled CLI with an argument array; no shell command is constructed. It passes `--json --progress-fd 3` for all app workflows and `--control-fd 4` for recording.
 
 ## Result

@@ -42,6 +42,9 @@ struct ContentView: View {
         .tint(CutNotesBrand.paper)
         .groupBoxStyle(CutNotesGroupBoxStyle())
         .preferredColorScheme(.dark)
+        #if SIRI_PREVIEW && os(macOS) && arch(arm64) && compiler(>=6.4) && canImport(AppIntents, _version: 301.2.12.2)
+        .sheet(item: $store.review) { NoteReviewView(review: $0) }
+        #endif
         .task { await store.refreshDoctor() }
         .onChange(of: store.workflow) { _, workflow in
             if workflow == .format && store.formatter == .none {

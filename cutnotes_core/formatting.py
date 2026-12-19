@@ -497,6 +497,28 @@ def source_units(transcript: str) -> list[SourceUnit]:
     return units
 
 
+def review_observations(transcript: str, minutes: tuple[int, int] | None) -> list[str]:
+    """Select source observations by cut time, including ranges crossing the window."""
+    lines = []
+    spans = ()
+    for unit in source_units(transcript):
+        located = _located_timecodes(unit.text)
+        if located:
+            spans = tuple(item.values for item in located if not item.reference)
+        elif not unit.timecodes:
+            spans = ()
+        if minutes is None:
+            if not spans:
+                lines.append(unit.text)
+            continue
+        start, end = minutes
+        if any(min(map(_timecode_seconds, span)) < end * 60 and
+               max(map(_timecode_seconds, span)) >= start * 60 for span in spans):
+            prefix = "" if located else " ".join("[" + "–".join(span) + "]" for span in spans) + " "
+            lines.append(prefix + unit.text)
+    return lines
+
+
 def editorial_draft_prompt(
     units: list[SourceUnit],
     context: str | None,
