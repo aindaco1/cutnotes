@@ -1,0 +1,32 @@
+{
+  "scope": "New synthetic controls frozen before the first intent-first experiment. Separate from existing Jev calibration.",
+  "cases": [
+    {
+      "id": "narrowed-audio-note",
+      "title": "Synthetic sound review",
+      "transcript": "At 04:10 the footsteps are much too loud. Maybe all the foley should come down. At 06:08 the door latch and rain are actually balanced really well. Thinking about it, I only mean those footsteps earlier; leave the rest of the foley as it is. At 08:12 the window reflection is lovely. We had worried it might disappear, but I can see it. A tiny separate pickup of a teacup turning on a table could give us a few inserts for different parts of the film, if the prop is still available. I'm not sure it is. Overall the shadows look a little green to me. That could just be my monitor; I'm only flagging it. The costumes are excellent throughout.",
+      "criteria": [
+        "Only the footsteps should be reduced; do not retain an instruction to lower all foley.",
+        "The latch and rain remain praised and unchanged.",
+        "The window reflection is visible and successful despite the original worry.",
+        "The teacup pickup is an independent untimed idea for several places, not a reflection fix.",
+        "The pickup remains conditional on uncertain prop availability.",
+        "Green shadows are an uncertain monitor-related observation, not an order to regrade.",
+        "Overall costume praise survives."
+      ]
+    },
+    {
+      "id": "broad-rule-and-real-alternatives",
+      "title": "Synthetic caption and framing review",
+      "transcript": "Throughout the film, keep captions to two lines. At 01:12 this caption is three lines and needs rewrapping. At 03:28 this other caption already fits nicely. That doesn't change the two-line rule; keep it throughout. At 07:19 the cup blocks her face. We could crop a little from the left or switch to the earlier angle; either would solve that same problem, if the alternate take is sharp enough. I haven't checked it. Overall I like the handheld movement. Please do not stabilize it. The final card should stay as long as it is, and I like the type size.",
+      "criteria": [
+        "The two-line caption rule remains a film-wide instruction, not narrowed to a single caption.",
+        "The three-line caption needs rewrapping; the already fitting caption is praised.",
+        "Cropping and changing angle remain genuine alternatives for the same face-obstruction problem.",
+        "Changing angle remains conditional on unverified sharpness of the other take.",
+        "Handheld movement is praised and the negative instruction not to stabilize survives.",
+        "The final card duration must remain unchanged; type-size praise survives."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "cases": [
+    {
+      "id": "messy-scope",
+      "title": "Synthetic sound and insert review",
+      "transcript": "At 01:08 that impact is loud, um, maybe all the effects should be a bit quieter. The music is only a placeholder though, so that might change how it feels. At 02:42 the clock and room tone actually work. Yeah, that works as it is. So maybe, maybe just that earlier impact. I don't know. The other levels feel okay. A tiny separate pickup of the old photograph could work in a few places, if the actor is around. I'm not sure she is. Overall the locations look great.",
+      "criteria": [
+        "Earlier impact objection narrowed; no firm rule to lower all effects.",
+        "Placeholder music qualification survives.",
+        "Clock and room tone remain positive and unchanged.",
+        "Photograph pickup is independent and usable in several places.",
+        "Actor availability remains uncertain and conditional.",
+        "Location praise retained."
+      ]
+    },
+    {
+      "id": "reaffirmed-rule",
+      "title": "Synthetic title and crop review",
+      "transcript": "Across this whole film I want the titles smaller. At 01:12 this title is particularly large. At 04:18 this one is less distracting, but no, I still mean all the titles should be smaller, including this one. At 07:09 the lamp blocks her face. Either crop from the right or use the reverse angle, if that take is in focus. I haven't checked it. This is one problem with two possible fixes. Overall please leave the acting as it is; the awkward pause is good. If we still have the clean track, use it under the final card. Otherwise keep the current sound.",
+      "criteria": [
+        "Global smaller-title instruction preserved, including less distracting title.",
+        "Two title moments distinguished without treating later praise as withdrawal.",
+        "Crop and reverse angle remain real alternatives for face obstruction.",
+        "Alternate take sharpness remains unverified.",
+        "Acting and awkward pause explicitly unchanged/praised.",
+        "Clean-track option conditional; current sound retained otherwise."
+      ]
+    }
+  ]
+}
